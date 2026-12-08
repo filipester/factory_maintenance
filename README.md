@@ -4,7 +4,7 @@ Sistema de **manutenção preventiva** para fábricas: cadastro de equipamentos,
 
 Nasceu de uma necessidade real: a manutenção da fábrica onde trabalho não tem sistema. O controle depende de planilhas, anotações e memória. O objetivo é que o sistema seja instalado e usado no chão de fábrica, não apenas um projeto de estudo.
 
-> 🚧 **Status:** em desenvolvimento, na fase de levantamento de requisitos (Fase 0).
+> 🚧 **Status:** em desenvolvimento (Fase 2). A API de equipamentos já lista, busca, cadastra e altera, guardando os dados em memória. A remoção ainda falta.
 
 ---
 
@@ -40,7 +40,7 @@ Evoluções previstas: peças e consumíveis por OS, periodicidade por horímetr
 
 | Camada | Tecnologia |
 |---|---|
-| Linguagem | Python 3, `dataclasses`, type hints |
+| Linguagem | Python 3.14, type hints |
 | API | FastAPI + Pydantic (Swagger gerado automaticamente) |
 | Banco | PostgreSQL + SQLAlchemy + Alembic |
 | Testes | pytest (unitários e de integração) |
@@ -103,13 +103,15 @@ Os arquivos `requirements*.txt` são gerados a partir do `uv.lock` com `uv expor
 
 ### Aplicação
 
-*Em breve.* A meta é subir tudo com:
+Servidor de desenvolvimento, que recarrega a cada vez que um arquivo é salvo:
 
 ```bash
-docker compose up
+uv run fastapi dev api/main.py
 ```
 
-e acessar a documentação interativa em `http://localhost:8000/docs`.
+A documentação interativa (Swagger) fica em `http://localhost:8000/docs`.
+
+A meta é subir tudo (API + Postgres) com `docker compose up`.
 
 ## Dados
 
