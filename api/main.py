@@ -49,3 +49,9 @@ def editar_equipamento(id: int, equipamento: Equipamento):
     equip_com_id = EquipamentoComId(**equipamento.model_dump(), id=id)
     equipamentos_dict[id] = equip_com_id
     return equip_com_id
+
+@app.delete("/equipamentos/{id}", status_code= 204)
+def apagar_equipamento(id: int):
+    if id not in equipamentos_dict:
+        raise HTTPException(status_code=404, detail="Id do equipamento não encontrado")
+    del equipamentos_dict[id]
